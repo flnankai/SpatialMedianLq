@@ -1,0 +1,24 @@
+Package: SpatialMedianLq
+Type: Package
+Title: Higher-Order Lq Norm Tests Based on the Spatial Median
+Version: 1.0.2
+Authors@R: c(person("Ping", "Zhao", role = "aut"),
+             person("Xiaoxu", "Zhang", role = c("aut", "cre"),
+                    email = "xxzhang660@163.com"),
+             person("Long", "Feng", role = "aut"))
+Description: Tests high-dimensional location using the second, fourth,
+    sixth and maximum norms of a studentized spatial median. Combines
+    the four tests adaptively using the Cauchy method and calibrates
+    their joint statistic by sign flips. Includes three comparison
+    tests, two paired gene expression datasets and replication scripts.
+License: file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.0.0)
+Imports: graphics, stats, utils
+SystemRequirements: C++17
+NeedsCompilation: yes
+Packaged: 2026-12-19 00:49:23 UTC; agent
+Author: Ping Zhao [aut],
+  Xiaoxu Zhang [aut, cre],
+  Long Feng [aut]
+Maintainer: Xiaoxu Zhang <xxzhang660@163.com>
