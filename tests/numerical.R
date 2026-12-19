@@ -21,6 +21,11 @@ stopifnot(isTRUE(all.equal(q, pqr_scale(x, FALSE))),
           abs(mean(pqr_scale(x)^2) - 1) < 1e-12)
 v <- spatial_test(x, B = 63, seed = 234, compare = TRUE)
 w <- spatial_test(sweep(x, 2, rep(c(10, -2, .5, 1), 4), "*"), B = 63, seed = 234)
+stopifnot(identical(as.data.frame(v), v$results),
+          identical(names(v$statistic), names(v$p.value)),
+          identical(names(v$reject), names(v$p.value)),
+          identical(unname(v$statistic), v$results$statistic),
+          identical(unname(v$reject), v$results$reject))
 stopifnot(all(w$p.value == v$p.value[1:6]),
           all(v$p.value * 64 == round(v$p.value * 64)),
           all(v$p.value > 0), all(v$p.value <= 1),

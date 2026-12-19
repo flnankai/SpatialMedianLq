@@ -1,6 +1,7 @@
 \name{spatial_test}
 \alias{spatial_test}
 \alias{print.spatial_median_lq}
+\alias{as.data.frame.spatial_median_lq}
 \title{Higher-Order Spatial Median Tests of a High-Dimensional Center}
 \description{
 Test a specified center with powers of a studentized spatial median
@@ -12,11 +13,14 @@ spatial_test(x, mu = 0, B = 999L, seed = NULL, compare = FALSE,
              alpha = 0.05)
 
 \method{print}{spatial_median_lq}(x, ...)
+
+\method{as.data.frame}{spatial_median_lq}(x, row.names = NULL,
+                                       optional = FALSE, ...)
 }
 \arguments{
 \item{x}{A finite numeric matrix or numeric data frame with independent
 observations in rows and at least two variables in columns. For the
-print method, an object returned by \code{spatial_test}.}
+S3 methods, an object returned by \code{spatial_test}.}
 \item{mu}{A null center supplied as a scalar or one value per column.}
 \item{B}{Positive integer giving the number of random sign vectors.}
 \item{seed}{A nonnegative integer up to \eqn{2^{53}-1}. If \code{NULL},
@@ -24,7 +28,8 @@ one seed is drawn from R's random number generator.}
 \item{compare}{Include ZWS, HXWP and the sign-calibrated FJLL comparison.
 The minimum sample size is six with these comparisons and three otherwise.}
 \item{alpha}{Test level strictly between zero and one.}
-\item{...}{Further arguments passed to the data frame print method.}
+\item{row.names, optional}{Arguments passed to \code{as.data.frame}.}
+\item{...}{Additional arguments to the corresponding data frame method.}
 }
 \details{
 Subtract \code{mu} before randomizing. The observed sample and all
@@ -60,7 +65,10 @@ between C++ standard libraries.
 An object of class \code{spatial_median_lq}. The \code{results} data frame
 contains the method, observed statistic, p-value and decision at
 \code{alpha}. The named vector \code{p.value} gives direct access to
-the p-values. The object also records \code{n}, \code{p}, \code{B},
+the p-values. The named vectors \code{statistic} and \code{reject}
+give the observed statistics and logical decisions in the same order.
+The \code{as.data.frame} method extracts the results table.
+The object also records \code{n}, \code{p}, \code{B},
 \code{seed}, \code{alpha} and \code{mu}. Printing returns it invisibly.
 }
 \references{
@@ -69,8 +77,10 @@ High-Dimensional Location Testing. Manuscript.
 }
 \seealso{\code{\link{pqr_scale}}, \code{\link{subsample_test}}}
 \examples{
-x <- geo_pairs()[1:25, ]
+set.seed(42)
+x <- matrix(rnorm(30 * 50), nrow = 30)
 fit <- spatial_test(x, B = 99, seed = 30, compare = TRUE)
 fit
 fit$p.value["C246inf"]
+as.data.frame(fit)
 }

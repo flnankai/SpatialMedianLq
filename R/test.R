@@ -68,7 +68,10 @@ spatial_test <- function(x, mu = 0, B = 999L, seed = NULL, compare = FALSE,
                          row.names = tests)
     structure(list(results = result, p.value = stats::setNames(out[, 1L], tests),
                    n = nrow(x), p = ncol(x), B = B, seed = seed,
-                   alpha = alpha, mu = mu), class = "spatial_median_lq")
+                   alpha = alpha, mu = mu,
+                   statistic = stats::setNames(result$statistic, tests),
+                   reject = stats::setNames(result$reject, tests)),
+              class = "spatial_median_lq")
 }
 
 print.spatial_median_lq <- function(x, ...) {
@@ -77,4 +80,8 @@ print.spatial_median_lq <- function(x, ...) {
         "  level =", x$alpha, "  seed =", format(x$seed, scientific = FALSE), "\n\n")
     print(x$results, row.names = FALSE, ...)
     invisible(x)
+}
+
+as.data.frame.spatial_median_lq <- function(x, row.names = NULL, optional = FALSE, ...) {
+    as.data.frame(x$results, row.names = row.names, optional = optional, ...)
 }
